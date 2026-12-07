@@ -235,6 +235,16 @@ footer {
 }
 
 footer a { color: var(--text); }
+
+footer a {
+    font-weight: 500;
+    padding-bottom: 2px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+    transition: background-size 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
+}
+
+footer a:hover,
+footer a:focus-visible { background-size: 100% 1px; }
     </style>
 </head>
 

@@ -538,86 +538,16 @@ body:not(.menu-open) .navbar.on-dark .nav-cta { background: #FFFFFF; color: var(
     font-size: 2rem;
 }
 
-/* ── Clientele & Notable Projects: two auto-scrolling marquee rows ── */
-.credit-rows {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-}
-
-.credit-row {
-    overflow: hidden;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-}
-
-.credit-track {
-    display: flex;
-    gap: 1.25rem;
-    width: max-content;
-    animation: credit-scroll-left 32s linear infinite;
-}
-
-.credit-row--right .credit-track {
-    animation-name: credit-scroll-right;
-}
-
-.credit-row:hover .credit-track {
-    animation-play-state: paused;
-}
-
-@keyframes credit-scroll-left {
-    from { transform: translateX(0); }
-    to { transform: translateX(calc(-1 * var(--loop, 50%))); }
-}
-
-@keyframes credit-scroll-right {
-    from { transform: translateX(calc(-1 * var(--loop, 50%))); }
-    to { transform: translateX(0); }
-}
-
-.credit-card {
-    flex: 0 0 clamp(160px, 18vw, 200px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 0.9rem;
-    padding: 2rem 1rem;
-    border-radius: 0.9rem;
-    background-color: #FFFFFF;
-    color: var(--hero-ink);
-    box-shadow: none;
-    transition: var(--transition);
-}
-
-.credit-card:hover {
-    transform: translateY(-4px);
-}
-
-/* Clientele — full-bleed black stage, like Behind The Scenes */
+/* ── Clientele & Notable Projects: editorial index on a light rounded card ── */
 .clientele.section {
-    padding: 0;
-    background-color: #0A0A0A;
-    color: #FFFFFF;
+    padding: var(--hero-gap);
 }
 
 .clientele-card {
-    overflow: hidden;
-    color: #FFFFFF;
-    padding: clamp(5rem, 9vw, 8rem) 0;
-}
-
-.clientele-card > .about-pill,
-.clientele-card > .list-title {
-    margin-left: clamp(1.5rem, 4.5vw, 5rem);
-    margin-right: clamp(1.5rem, 4.5vw, 5rem);
-}
-
-.clientele-card .about-pill {
-    color: #FFFFFF;
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.22);
+    border-radius: 1.5rem;
+    color: var(--hero-ink);
+    background: linear-gradient(105deg, #eceded 0%, #e3e4e7 45%, #d5d6da 100%);
+    padding: clamp(4.5rem, 8vw, 7rem) clamp(1.5rem, 4.5vw, 5rem);
 }
 
 .clientele-card .list-title {
@@ -625,30 +555,69 @@ body:not(.menu-open) .navbar.on-dark .nav-cta { background: #FFFFFF; color: var(
     font-weight: 400;
     line-height: 1.08; /* room for descenders inside the split-text mask */
     letter-spacing: -0.05em;
-    color: #FFFFFF;
+    color: var(--hero-ink);
     max-width: 14ch;
-    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+    margin-bottom: clamp(3rem, 6vw, 5rem);
 }
 
-.credit-mark {
+.credit-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 5vw, 5rem);
+}
+
+.credit-col-head {
     display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 56px;
-    height: 56px;
-    border: 1px solid var(--color-text);
-    border-radius: 50%;
-    font-size: 0.9rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
+    justify-content: space-between;
+    font-family: 'Inter Tight', var(--font-main);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #6b6e73;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--hero-ink);
 }
 
+.credit-list { list-style: none; }
+
+.credit-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+    min-height: clamp(4.5rem, 7vw, 6rem);
+    border-bottom: 1px solid #c3c4c8;
+}
+
+.credit-num {
+    font-family: 'Inter Tight', var(--font-main);
+    font-size: 0.75rem;
+    color: #8a8d92;
+    transition: color 0.4s ease;
+}
+
+.credit-name {
+    font-size: clamp(1.35rem, 2.3vw, 2.2rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Logo chip: tucked away until the row is hovered */
 .credit-logo {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 56px;
-    height: 56px;
+    width: 4.6rem;
+    height: 3rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 0.7rem;
+    background: #FFFFFF;
+    opacity: 0;
+    transform: translateX(-0.75rem) scale(0.92);
+    transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .credit-logo img {
@@ -657,29 +626,30 @@ body:not(.menu-open) .navbar.on-dark .nav-cta { background: #FFFFFF; color: var(
     object-fit: contain;
 }
 
-.credit-logo--wide {
-    width: 100%;
+/* Charter House's wordmark is white, so it sits on a dark chip */
+.credit-logo--dark { background: #111111; }
+
+/* No logo file: a monogram stands in */
+.credit-logo--mark {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--hero-ink);
 }
 
-/* Charter House's wordmark is white, so it sits on a dark tile */
-.credit-logo--dark {
-    width: 72px;
-    box-sizing: border-box;
-    border-radius: 12px;
-    background: #111111;
-    padding: 4px;
+.credit-item:hover .credit-num { color: var(--hero-ink); }
+.credit-item:hover .credit-name { transform: translateX(0.6rem); }
+.credit-item:hover .credit-logo { opacity: 1; transform: none; }
+
+/* Touch screens have no hover: show the logos all the time */
+@media (hover: none) {
+    .credit-logo { opacity: 1; transform: none; }
 }
 
-.credit-name {
-    font-size: 0.9rem;
-    font-weight: 500;
-}
-
-.credit-tag {
-    font-size: 0.65rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--color-text-light);
+@media (max-width: 768px) {
+    .credit-index { grid-template-columns: minmax(0, 1fr); }
+    .credit-item { grid-template-columns: 2rem minmax(0, 1fr) auto; }
+    .credit-logo { width: 3.8rem; height: 2.5rem; }
 }
 
 /* About Section — mirrors the hero card: rounded grey stage, video dissolving in from the right */
@@ -1416,6 +1386,17 @@ img.about-image { object-position: 50% 25%; }
     margin-bottom: 0;
 }
 
+/* Credit link: underline draws in on hover, like the nav links */
+.footer a {
+    font-weight: 500;
+    padding-bottom: 2px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
+    transition: background-size 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
+}
+
+.footer a:hover,
+.footer a:focus-visible { background-size: 100% 1px; }
+
 /* ==========================================================================
    Animations
    ========================================================================== */
@@ -1638,11 +1619,6 @@ html.gsap-on .reveal {
         font-size: clamp(2.4rem, 11vw, 4rem);
     }
 
-    .credit-card {
-        flex-basis: 42vw;
-        padding: 1.25rem 0.75rem;
-    }
-
     .email-link {
         word-break: break-word;
     }
@@ -1664,10 +1640,6 @@ html.gsap-on .reveal {
     .work-media iframe,
     .nav-links {
         transition: none;
-    }
-
-    .credit-track {
-        animation: none;
     }
 }
     </style>
@@ -1809,114 +1781,71 @@ html.gsap-on .reveal {
             <div class="clientele-card">
                 <span class="about-pill">Selected credits</span>
                 <h2 class="section-title list-title split">Clientele &amp; Notable Projects</h2>
-                <div class="credit-rows">
-                    <div class="credit-row credit-row--left">
-                        <div class="credit-track">
-                            <div class="credit-card">
-                                <span class="credit-logo"><img src="assets/fanmilk.png" alt="" loading="lazy"></span>
+                <div class="credit-index">
+                    <div class="credit-col">
+                        <p class="credit-col-head"><span>Clients</span><span>05</span></p>
+                        <ul class="credit-list">
+                            <li class="credit-item">
+                                <span class="credit-num">01</span>
                                 <span class="credit-name">FanMilk</span>
-                                <span class="credit-tag">Client</span>
-                            </div>
-                            <div class="credit-card">
-                                <span class="credit-logo"><img src="assets/echo-house.webp" alt="" loading="lazy"></span>
-                                <span class="credit-name">Echo House</span>
-                                <span class="credit-tag">Client</span>
-                            </div>
-                            <div class="credit-card">
-                                <span class="credit-logo credit-logo--dark"><img src="assets/charter-house.png" alt="" loading="lazy"></span>
-                                <span class="credit-name">Charter House</span>
-                                <span class="credit-tag">Client</span>
-                            </div>
-                            <div class="credit-card">
-                                <span class="credit-logo"><img src="assets/burniton.png" alt="" loading="lazy"></span>
-                                <span class="credit-name">Burniton Group</span>
-                                <span class="credit-tag">Client</span>
-                            </div>
-                            <div class="credit-card">
-                                <span class="credit-logo"><img src="assets/oneshot.png" alt="" loading="lazy"></span>
-                                <span class="credit-name">One Shot Studios</span>
-                                <span class="credit-tag">Client</span>
-                            </div>
-                            <div class="credit-card" aria-hidden="true">
                                 <span class="credit-logo"><img src="assets/fanmilk.png" alt="" loading="lazy"></span>
-                                <span class="credit-name">FanMilk</span>
-                                <span class="credit-tag">Client</span>
-                            </div>
-                            <div class="credit-card" aria-hidden="true">
-                                <span class="credit-logo"><img src="assets/echo-house.webp" alt="" loading="lazy"></span>
+                            </li>
+                            <li class="credit-item">
+                                <span class="credit-num">02</span>
                                 <span class="credit-name">Echo House</span>
-                                <span class="credit-tag">Client</span>
-                            </div>
-                            <div class="credit-card" aria-hidden="true">
-                                <span class="credit-logo credit-logo--dark"><img src="assets/charter-house.png" alt="" loading="lazy"></span>
+                                <span class="credit-logo"><img src="assets/echo-house.webp" alt="" loading="lazy"></span>
+                            </li>
+                            <li class="credit-item">
+                                <span class="credit-num">03</span>
                                 <span class="credit-name">Charter House</span>
-                                <span class="credit-tag">Client</span>
-                            </div>
-                            <div class="credit-card" aria-hidden="true">
-                                <span class="credit-logo"><img src="assets/burniton.png" alt="" loading="lazy"></span>
+                                <span class="credit-logo credit-logo--dark"><img src="assets/charter-house.png" alt="" loading="lazy"></span>
+                            </li>
+                            <li class="credit-item">
+                                <span class="credit-num">04</span>
                                 <span class="credit-name">Burniton Group</span>
-                                <span class="credit-tag">Client</span>
-                            </div>
-                            <div class="credit-card" aria-hidden="true">
-                                <span class="credit-logo"><img src="assets/oneshot.png" alt="" loading="lazy"></span>
+                                <span class="credit-logo"><img src="assets/burniton.png" alt="" loading="lazy"></span>
+                            </li>
+                            <li class="credit-item">
+                                <span class="credit-num">05</span>
                                 <span class="credit-name">One Shot Studios</span>
-                                <span class="credit-tag">Client</span>
-                            </div>
-                        </div>
+                                <span class="credit-logo"><img src="assets/oneshot.png" alt="" loading="lazy"></span>
+                            </li>
+                        </ul>
                     </div>
-                    <div class="credit-row credit-row--right">
-                        <div class="credit-track">
-                            <div class="credit-card">
-                                <span class="credit-mark">MM</span>
+                    <div class="credit-col">
+                        <p class="credit-col-head"><span>Projects</span><span>06</span></p>
+                        <ul class="credit-list">
+                            <li class="credit-item">
+                                <span class="credit-num">01</span>
                                 <span class="credit-name">Miss Malaika</span>
-                                <span class="credit-tag">Project</span>
-                            </div>
-                            <div class="credit-card">
-                                <span class="credit-logo credit-logo--wide"><img src="assets/tgma-27.png" alt="" loading="lazy"></span>
+                                <span class="credit-logo credit-logo--mark">MM</span>
+                            </li>
+                            <li class="credit-item">
+                                <span class="credit-num">02</span>
                                 <span class="credit-name">Telecel Music Awards</span>
-                                <span class="credit-tag">Project</span>
-                            </div>
-                            <div class="credit-card">
-                                <span class="credit-logo credit-logo--wide"><img src="assets/besties.png" alt="" loading="lazy"></span>
+                                <span class="credit-logo"><img src="assets/tgma-27.png" alt="" loading="lazy"></span>
+                            </li>
+                            <li class="credit-item">
+                                <span class="credit-num">03</span>
                                 <span class="credit-name">Besties</span>
-                                <span class="credit-tag">Project</span>
-                            </div>
-                            <div class="credit-card">
-                                <span class="credit-mark">BS</span>
+                                <span class="credit-logo"><img src="assets/besties.png" alt="" loading="lazy"></span>
+                            </li>
+                            <li class="credit-item">
+                                <span class="credit-num">04</span>
                                 <span class="credit-name">Black Star Line</span>
-                                <span class="credit-tag">Project</span>
-                            </div>
-                            <div class="credit-card">
-                                <span class="credit-logo credit-logo--wide"><img src="assets/global-citizen.png" alt="" loading="lazy"></span>
+                                <span class="credit-logo credit-logo--mark">BS</span>
+                            </li>
+                            <li class="credit-item">
+                                <span class="credit-num">05</span>
                                 <span class="credit-name">Global Citizen</span>
-                                <span class="credit-tag">Project</span>
-                            </div>
-                            <div class="credit-card" aria-hidden="true">
-                                <span class="credit-mark">MM</span>
-                                <span class="credit-name">Miss Malaika</span>
-                                <span class="credit-tag">Project</span>
-                            </div>
-                            <div class="credit-card" aria-hidden="true">
-                                <span class="credit-logo credit-logo--wide"><img src="assets/tgma-27.png" alt="" loading="lazy"></span>
-                                <span class="credit-name">Telecel Music Awards</span>
-                                <span class="credit-tag">Project</span>
-                            </div>
-                            <div class="credit-card" aria-hidden="true">
-                                <span class="credit-logo credit-logo--wide"><img src="assets/besties.png" alt="" loading="lazy"></span>
-                                <span class="credit-name">Besties</span>
-                                <span class="credit-tag">Project</span>
-                            </div>
-                            <div class="credit-card" aria-hidden="true">
-                                <span class="credit-mark">BS</span>
-                                <span class="credit-name">Black Star Line</span>
-                                <span class="credit-tag">Project</span>
-                            </div>
-                            <div class="credit-card" aria-hidden="true">
-                                <span class="credit-logo credit-logo--wide"><img src="assets/global-citizen.png" alt="" loading="lazy"></span>
-                                <span class="credit-name">Global Citizen</span>
-                                <span class="credit-tag">Project</span>
-                            </div>
-                        </div>
+                                <span class="credit-logo"><img src="assets/global-citizen.png" alt="" loading="lazy"></span>
+                            </li>
+                            <li class="credit-item">
+                                <span class="credit-num">06</span>
+                                <span class="credit-name">CAF Awards</span>
+                                <span class="credit-logo credit-logo--mark">CAF</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -2303,11 +2232,11 @@ html.gsap-on .reveal {
                 })
             });
 
-            // 6. Clientele rows slide in from opposite sides
-            gsap.from('.credit-row', {
-                opacity: 0, x: (i) => (i % 2 ? 160 : -160), duration: 1.6, stagger: 0.25, ease: 'expo.out',
+            // 6. Clientele index: rows rise in one after another
+            gsap.from('.credit-item', {
+                opacity: 0, y: 40, duration: 1.2, stagger: 0.07, ease: 'expo.out',
                 clearProps: 'opacity,transform',
-                scrollTrigger: { trigger: '.credit-rows', start: 'top 88%', once: true }
+                scrollTrigger: { trigger: '.credit-index', start: 'top 85%', once: true }
             });
 
             // 7. Behind the scenes frames rise in a ripple
@@ -2418,7 +2347,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const r = el.getBoundingClientRect();
             return r.top < 50 && r.bottom > 50;
         });
-        navbar.classList.toggle('on-dark', under('.bts') || under('.clientele'));
+        navbar.classList.toggle('on-dark', under('.bts'));
         navbar.classList.toggle('nav-hidden', under('.work'));
     }, { passive: true });
 
@@ -2483,35 +2412,6 @@ document.addEventListener('DOMContentLoaded', () => {
             }, { once: true, passive: true });
         });
     }
-
-    // ── Clientele marquee — repeat each row until it can never run dry ────────
-    // Cards are cloned so the track is at least (row width + one set) wide, and the
-    // keyframes move by exactly one set, so the wrap-around is seamless at any width.
-    (function () {
-        const tracks = Array.from(document.querySelectorAll('.credit-track'));
-        if (!tracks.length) return;
-        const build = (track) => {
-            const originals = track.__orig || (track.__orig = Array.from(track.children).filter(c => !c.hasAttribute('aria-hidden')));
-            Array.from(track.children).forEach(c => { if (c.hasAttribute('aria-hidden')) c.remove(); });
-            const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-            const setW = originals.reduce((w, c) => w + c.offsetWidth + gap, 0);
-            if (!setW) return;
-            const need = Math.ceil((track.parentElement.clientWidth + setW) / setW) - 1;
-            for (let i = 0; i < Math.max(need, 1); i++) {
-                originals.forEach(c => {
-                    const k = c.cloneNode(true);
-                    k.setAttribute('aria-hidden', 'true');
-                    track.appendChild(k);
-                });
-            }
-            track.style.setProperty('--loop', setW + 'px');
-        };
-        const run = () => tracks.forEach(build);
-        run();
-        window.addEventListener('load', run);
-        let t;
-        window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(run, 200); });
-    })();
 
     // ── Selected Works — show the films in a different order on every visit ───
     const worksGrid = document.querySelector('.works-grid');
