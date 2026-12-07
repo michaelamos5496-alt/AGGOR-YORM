@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+    <script>document.documentElement.classList.add('js');</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Archive | Aggor Yorm</title>
@@ -16,8 +17,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://player.vimeo.com">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500;600;700&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital@1&family=Montserrat:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
 :root {
@@ -61,43 +61,6 @@ a {
 button {
     font: inherit;
     color: inherit;
-}
-
-/* ── Top bar ── */
-.topbar {
-    position: fixed;
-    inset: 0 0 auto 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 1.1rem var(--pad);
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
-}
-
-.back-link {
-    font-size: 0.8rem;
-    font-weight: 500;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    padding: 0.6rem 1.1rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.14);
-    -webkit-backdrop-filter: blur(18px);
-    backdrop-filter: blur(18px);
-    transition: background 0.3s var(--ease);
-}
-
-.back-link:hover {
-    background: rgba(255, 255, 255, 0.26);
-}
-
-.brand { display: block; }
-
-.brand img {
-    display: block;
-    width: clamp(84px, 7vw, 104px);
-    height: auto;
 }
 
 /* ── Featured hero ── */
@@ -337,26 +300,6 @@ main {
     background: rgba(255, 255, 255, 0.3);
 }
 
-footer {
-    padding: 3rem var(--pad) 2rem;
-    text-align: center;
-    font-size: 0.75rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-dim);
-}
-
-footer a { color: var(--text); }
-
-footer a {
-    font-weight: 500;
-    padding-bottom: 2px;
-    background: linear-gradient(currentColor, currentColor) 0 100% / 0% 1px no-repeat;
-    transition: background-size 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
-}
-
-footer a:hover,
-footer a:focus-visible { background-size: 100% 1px; }
 
 @media (hover: none) {
     .card:hover {
@@ -376,15 +319,25 @@ footer a:focus-visible { background-size: 100% 1px; }
         animation: none;
     }
 }
+    
+/* Sections paint over the pinned footer */
+.sp-main > main { background: var(--bg); display: flow-root; } /* flow-root keeps the shelf margin inside, so no gap shows the footer */
+.hero-content h1 { font-weight: 300; letter-spacing: -0.05em; }
     </style>
+    <link rel="stylesheet" href="assets/subpage.css">
 </head>
 
-<body>
-    <header class="topbar">
-        <a class="back-link" href="index.html">&larr; Back</a>
-        <a class="brand" href="index.html" aria-label="Aggor Yorm, home"><img src="assets/brand/yorm-light@1x.png" srcset="assets/brand/yorm-light@1x.png 1x, assets/brand/yorm-light.png 2x" width="360" height="83" alt=""></a>
+<body class="page grain">
+    <div id="cursor" aria-hidden="true"></div>
+    <header class="site-nav">
+        <a class="nav-logo" href="index.html" aria-label="Aggor Yorm, home"><img src="assets/brand/yorm-light@1x.png" srcset="assets/brand/yorm-light@1x.png 1x, assets/brand/yorm-light.png 2x" width="360" height="83" alt=""></a>
+        <div class="nav-side">
+            <a class="nav-back uline" href="index.html#work">&larr; Home</a>
+            <a class="nav-cta" href="index.html#contact">Let's talk <svg class="arrow-ne" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        </div>
     </header>
 
+    <div class="sp-main">
     <section class="hero" id="hero">
         <img src="assets/vimeo-1135942055.jpg" alt="">
         <iframe id="hero-frame" title="Featured film preview"
@@ -402,7 +355,7 @@ footer a:focus-visible { background-size: 100% 1px; }
 
     <main>
         <section class="shelf">
-            <h2>Films</h2>
+            <h2 class="reveal-up">Films</h2>
             <div class="row">
                 <button class="card film" type="button" data-video="1135942055?h=cafced5ff7" aria-label="Play film">
                     <img src="assets/vimeo-1135942055.jpg" alt="" loading="lazy">
@@ -445,13 +398,51 @@ footer a:focus-visible { background-size: 100% 1px; }
 
     </main>
 
-    <footer>&copy; Aggor Yorm<br>Developed by <a href="https://theimagedept.vercel.app/" target="_blank" rel="noopener">TheImageDept</a></footer>
+    <footer class="site-foot">
+            <div class="foot-grid">
+                <div>
+                    <h3>Contact</h3>
+                    <a href="mailto:info@aggoryorm.com" class="uline">info@aggoryorm.com</a>
+                </div>
+                <div>
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><a href="index.html#work" class="uline">Work</a></li>
+                        <li><a href="archive.html" class="uline">Archive</a></li>
+                        <li><a href="index.html#journal" class="uline">Journal</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Social</h3>
+                    <ul>
+                        <li><a href="#" class="uline">Instagram</a></li>
+                        <li><a href="#" class="uline">Vimeo</a></li>
+                        <li><a href="#" class="uline">LinkedIn</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Credits</h3>
+                    <ul>
+                        <li>Developed by <a href="https://theimagedept.vercel.app/" target="_blank" rel="noopener" class="uline">TheImageDept</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="foot-base">
+                <span>&copy; 2026 Aggor Yorm. All rights reserved.</span>
+            </div>
+            <div class="megamark" aria-hidden="true">aggor yorm</div>
+        </footer>
+    </div>
 
     <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Viewer">
         <button class="modal-close" id="modal-close" type="button" aria-label="Close">&times;</button>
         <div class="modal-stage" id="modal-stage"></div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+    <script src="assets/subpage.js"></script>
     <script>
 (function () {
     const modal = document.getElementById('modal');
