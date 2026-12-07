@@ -21,7 +21,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-    <link rel="preload" as="image" href="assets/hero.JPG" fetchpriority="high">
+    
     <link rel="preconnect" href="https://player.vimeo.com">
     <link rel="preconnect" href="https://i.vimeocdn.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&family=Lora:ital@1&family=Montserrat:wght@300;400;500;600;700&display=swap"
@@ -342,6 +342,15 @@ body:not(.menu-open) .navbar.on-dark .nav-cta { background: #FFFFFF; color: var(
 }
 
 /* Portrait on the left, its right edge dissolving into the card */
+/* Decorative hero video: never show native player UI */
+.hero-video { pointer-events: none; }
+.hero-video::-webkit-media-controls,
+.hero-video::-webkit-media-controls-enclosure,
+.hero-video::-webkit-media-controls-panel {
+    display: none !important;
+    -webkit-appearance: none;
+}
+
 .hero-photo {
     position: absolute;
     top: 0;
@@ -353,7 +362,8 @@ body:not(.menu-open) .navbar.on-dark .nav-cta { background: #FFFFFF; color: var(
     mask-image: linear-gradient(to right, #000 78%, transparent 100%);
 }
 
-.hero-photo img {
+.hero-photo img,
+.hero-photo video {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -754,6 +764,41 @@ body:not(.menu-open) .navbar.on-dark .nav-cta { background: #FFFFFF; color: var(
     margin: 0 0.25em;
 }
 
+/* Award callout under the About tagline */
+#about .about-award {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    max-width: 29rem;
+    margin-top: clamp(1.5rem, 4vh, 2.5rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid #c9cacd;
+}
+#about .award-label {
+    font-family: 'Inter Tight', var(--font-main);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #6b6e73;
+}
+#about .award-name {
+    font-size: clamp(1.05rem, 1.5vw, 1.4rem);
+    line-height: 1.25;
+    color: var(--hero-ink);
+}
+#about .award-link {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--hero-ink);
+    margin-top: 0.35rem;
+    align-self: flex-start;
+    border-bottom: 1px solid currentColor;
+}
+#about .award-meta {
+    font-size: clamp(0.85rem, 1vw, 0.95rem);
+    color: #3b3e43;
+}
+
 /* About text: lines slide up from a mask (GSAP SplitText); script un-hides it */
 html.js .split {
     opacity: 0;
@@ -770,6 +815,8 @@ html.js .split {
     /* Decorative background video: never show native player UI */
     pointer-events: none;
 }
+
+img.about-image { object-position: 50% 25%; }
 
 .about-image::-webkit-media-controls,
 .about-image::-webkit-media-controls-enclosure,
@@ -1139,8 +1186,9 @@ html.js .split {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: clamp(1.75rem, 4vw, 4rem);
     align-items: center;
-    padding-top: var(--spacing-lg);
-    border-top: 1px solid var(--color-border);
+    flex: 0 0 100%;
+    min-width: 0;
+    scroll-snap-align: start;
 }
 
 .journal-media {
@@ -1184,8 +1232,56 @@ html.js .split {
 .journal-text .cta-link { display: inline-block; }
 
 @media (max-width: 768px) {
-    .journal-feature { grid-template-columns: 1fr; }
+    .journal-feature { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Journal slider: one story at a time, arrows + dots, native swipe on touch */
+.journal-slider {
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--color-border);
+}
+
+.journal-track {
+    display: flex;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+
+.journal-track::-webkit-scrollbar { display: none; }
+
+.journal-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.journal-controls .slider-btn { position: static; }
+
+.journal-dots {
+    display: flex;
+    gap: 0.5rem;
+    margin-right: auto;
+}
+
+.journal-dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: #d6d6d8;
+    cursor: pointer;
+    transition: width 0.4s ease, background 0.4s ease;
+}
+
+.journal-dot.is-active { width: 1.6rem; background: #0a0a0a; }
 
 /* ==========================================================================
    Behind The Scenes Section
@@ -1472,7 +1568,8 @@ html.gsap-on .reveal {
         mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
     }
 
-    .hero-photo img { object-position: 50% 20%; }
+    .hero-photo img,
+    .hero-photo video { object-position: 50% 20%; }
 
     .hero-left {
         left: 1.5rem;
@@ -1635,8 +1732,9 @@ html.gsap-on .reveal {
         <header class="hero reveal">
             <div class="hero-card">
                 <div class="hero-photo">
-                    <img src="assets/hero.JPG" alt="Aggor Yorm Editorial Portrait" fetchpriority="high"
-                        decoding="async">
+                    <video class="hero-video" src="assets/about-video.mp4"
+                        loop muted playsinline autoplay preload="auto" disablepictureinpicture
+                        controlslist="nodownload nofullscreen noremoteplayback" aria-hidden="true"></video>
                 </div>
 
                 <div class="hero-left">
@@ -1684,10 +1782,8 @@ html.gsap-on .reveal {
         <section id="about" class="about section reveal">
             <div class="about-card">
                 <div class="image-block">
-                    <video src="assets/about-video.mp4"
-                        class="about-image" loop muted playsinline autoplay
-                        preload="metadata" disablepictureinpicture
-                        controlslist="nodownload nofullscreen noremoteplayback"></video>
+                    <img src="assets/hero.JPG" class="about-image" alt="Aggor Yorm Editorial Portrait"
+                        loading="lazy" decoding="async">
                 </div>
                 <div class="text-block">
                     <span class="about-pill">Who I am</span>
@@ -1698,6 +1794,12 @@ html.gsap-on .reveal {
                         advising a brand, my mission is to shape African stories and creative businesses that influence
                         culture and leave a lasting legacy.</p>
                     <p class="about-tagline">producer <span class="sep">|</span> director <span class="sep">|</span> creative strategist</p>
+                    <div class="about-award">
+                        <span class="award-label">Award &middot; 2026</span>
+                        <span class="award-name">Woman Behind the Scene of the Year</span>
+                        <span class="award-meta">Women&rsquo;s Choice Awards Africa 2026 &middot; Grand Arena, Accra</span>
+                        <a class="award-link" href="woman-behind-the-scene-2026.html">Read the story &rarr;</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1935,6 +2037,18 @@ html.gsap-on .reveal {
         <!-- Journal -->
         <section id="journal" class="journal section reveal">
             <div class="container">
+              <div class="journal-slider" aria-roledescription="carousel" aria-label="Journal stories">
+               <div class="journal-track" id="journal-track">
+                <a class="journal-feature" href="woman-behind-the-scene-2026.html">
+                    <span class="journal-media"><img src="assets/yorm-portrait.webp" alt="Portrait of Aggor Yorm" loading="lazy"></span>
+                    <span class="journal-text">
+                        <span class="about-pill">Journal &middot; Award</span>
+                        <span class="journal-title">Woman Behind the Scene of the Year</span>
+                        <span class="journal-dek">Recognised at the Women&rsquo;s Choice Awards Africa 2026 for a
+                            decade of work behind the camera.</span>
+                        <span class="cta-link">Read the story &rarr;</span>
+                    </span>
+                </a>
                 <a class="journal-feature" href="miss-malaika-ten-years.html">
                     <span class="journal-media"><img src="assets/youtube-Tyat2z0aMII.jpg" alt="Miss Malaika Ghana finale stage" loading="lazy"></span>
                     <span class="journal-text">
@@ -1945,6 +2059,13 @@ html.gsap-on .reveal {
                         <span class="cta-link">Read the story &rarr;</span>
                     </span>
                 </a>
+               </div>
+               <div class="journal-controls">
+                   <div class="journal-dots" id="journal-dots"></div>
+                   <button class="slider-btn" id="journal-prev" type="button" aria-label="Previous story">&#8249;</button>
+                   <button class="slider-btn" id="journal-next" type="button" aria-label="Next story">&#8250;</button>
+               </div>
+              </div>
             </div>
         </section>
 
@@ -2110,7 +2231,7 @@ html.gsap-on .reveal {
             const nav = $('.navbar');
             const heroTagline = $('.hero-tagline');
             const heroPhoto = $('.hero-photo');
-            const heroImg = $('.hero-photo img');
+            const heroImg = $('.hero-photo video');
 
             if (skipIntro) {
                 if (intro) intro.remove();
@@ -2163,7 +2284,7 @@ html.gsap-on .reveal {
                 scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true }
             });
 
-            // 4. About video: wipes in left-to-right while the picture settles
+            // 4. About image: wipes in left-to-right while the picture settles
             gsap.from('#about .image-block', {
                 clipPath: 'inset(0% 100% 0% 0%)', duration: 1.8, ease: 'expo.inOut', clearProps: 'clipPath',
                 scrollTrigger: { trigger: '#about .image-block', start: 'top 82%', once: true }
@@ -2417,6 +2538,39 @@ document.addEventListener('DOMContentLoaded', () => {
         worksGrid.appendChild(after);
         worksGrid.dataset.loop = String(items.length);
     }
+
+    // ── Journal slider — one story per slide, arrows + dots ───────────────────
+    (function () {
+        const track = document.getElementById('journal-track');
+        const dotsEl = document.getElementById('journal-dots');
+        const prev = document.getElementById('journal-prev');
+        const next = document.getElementById('journal-next');
+        if (!track || !dotsEl || !prev || !next) return;
+        const slides = Array.from(track.querySelectorAll('.journal-feature'));
+        if (slides.length < 2) { track.parentElement.querySelector('.journal-controls').hidden = true; return; }
+        const go = i => track.scrollTo({ left: i * track.clientWidth });
+        const dots = slides.map((_, i) => {
+            const d = document.createElement('button');
+            d.type = 'button';
+            d.className = 'journal-dot';
+            d.setAttribute('aria-label', 'Story ' + (i + 1) + ' of ' + slides.length);
+            d.addEventListener('click', () => go(i));
+            dotsEl.appendChild(d);
+            return d;
+        });
+        const current = () => Math.round(track.scrollLeft / track.clientWidth);
+        const update = () => {
+            const i = current();
+            dots.forEach((d, k) => d.classList.toggle('is-active', k === i));
+            prev.disabled = i <= 0;
+            next.disabled = i >= slides.length - 1;
+        };
+        prev.addEventListener('click', () => go(Math.max(current() - 1, 0)));
+        next.addEventListener('click', () => go(Math.min(current() + 1, slides.length - 1)));
+        track.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('resize', () => go(current()));
+        update();
+    })();
 
     // ── Selected Works slider — arrow buttons scroll one card at a time ───────
     const slider = document.querySelector('.works-grid');
