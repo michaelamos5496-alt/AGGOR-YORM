@@ -1053,7 +1053,7 @@ html.js .reveal-up { opacity: 0; }
         const current = () => {
             const left = track.scrollLeft + track.getBoundingClientRect().left;
             let best = 0, d = Infinity;
-            slides.forEach((s, i) => { const dd = Math.abs(s.getBoundingClientRect().left + track.scrollLeft - left - parseFloat(getComputedStyle(track).scrollPaddingLeft || 0)); if (dd < d) { d = dd; best = i; } });
+            slides.forEach((s, i) => { const dd = Math.abs(s.getBoundingClientRect().left + track.scrollLeft - left - (parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0)); if (dd < d) { d = dd; best = i; } });
             return best;
         };
         const go = (i) => track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' });
